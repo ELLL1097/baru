@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Gambar Next/Before</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+            margin: 0;
+        }
+
+        .gallery-container {
+            text-align: center;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        /* Sembunyikan semua gambar secara default */
+        .slide {
+            display: none; 
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* Hanya tampilkan gambar yang memiliki class 'active' */
+        .slide.active {
+            display: block; 
+        }
+
+        .buttons {
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            border: none;
+            background-color: #007BFF;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gallery-container">
+        <!-- Ganti isi src dengan path/link gambar lu -->
+        <img src="https://assets.lapentor.com/uploads/vr/6a5443582bd0979f89a78b46/asset/IMG_1424-1785556770-0.jpg" alt="Gambar 1" class="slide active">
+        <img src="https://assets.lapentor.com/uploads/vr/6a5443582bd0979f89a78b46/asset/IMG_1417-1785555130-0.jpg" alt="Gambar 2" class="slide">
+
+        <!-- Tombol navigasi -->
+        <div class="buttons">
+            <button onclick="changeSlide(-1)">Before</button>
+            <button onclick="changeSlide(1)">Next</button>
+        </div>
+    </div>
+
+    <script>
+        // Ambil semua elemen gambar yang punya class 'slide'
+        const slides = document.querySelectorAll('.slide');
+        let currentIndex = 0; // Posisi gambar awal (index 0)
+
+        function changeSlide(direction) {
+            // 1. Hapus class 'active' dari gambar yang sedang tampil
+            slides[currentIndex].classList.remove('active');
+
+            // 2. Ubah index berdasarkan tombol yang ditekan (+1 untuk Next, -1 untuk Before)
+            currentIndex += direction;
+
+            // 3. Logika looping agar nggak error mentok di ujung
+            if (currentIndex >= slides.length) {
+                currentIndex = 0; // Kalau lewat dari gambar terakhir, balik ke gambar pertama
+            } else if (currentIndex < 0) {
+                currentIndex = slides.length - 1; // Kalau mundur dari gambar pertama, pergi ke gambar terakhir
+            }
+
+            // 4. Tambahkan class 'active' ke gambar yang baru
+            slides[currentIndex].classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
